@@ -1,0 +1,85 @@
+ro.sys.fw.bg_apps_limit=32768
+
+# 是否使用psi，仅限Android 10+
+ro.lmk.use_psi=false
+# persist.device_config.lmkd_native.use_psi=false
+# default 70，即在1s时间内部分失速70ms时上报压力
+ro.lmk.psi_partial_stall_ms=250
+# default 700，即在1s时间内完全失速700ms时上报压力
+ro.lmk.psi_complete_stall_ms=700
+# 用于在终止循环后释放的内存不足时阻止终止关键进程的最小 oom_adj_score 分数阈值。默认值为 0
+ro.lmk.pressure_after_kill_min_score=800
+
+# 如果设备性能在内存压力期间受到影响，请降低该值以限制抖动。如果因抖动原因而导致设备性能不必要地降低，请提高该值以允许更多抖动。
+ro.lmk.thrashing_limit=100
+# 如果持续抖动导致不必要的终止，请降低该值。如果终止后对持续抖动的响应速度过慢，请提高该值。
+ro.lmk.thrashing_limit_decay=10
+
+# 是否使用传统的lmk机制
+ro.lmk.use_minfree_levels=true
+
+# SWAP不足比例，即swap可用空间低于此百分比时，不再继续通过swap回收内存而是通过lmk释放内存
+ro.lmk.swap_free_low_percentage=1
+persist.sys.min.swap.free=0
+ro.lmk.swap_util_max=100
+ro.lmk.swap_is_low_kill_enable=0
+
+# 内存压力低时（设置1001，不杀死任何进程）
+ro.lmk.low=1001
+
+# 对于基于AOSP/MTK基线的Android Q来说此参数至关重要
+# 设为>906的值表示，中等内存压力下不杀死任何进程
+# 这意味着随着内存占用变高，手机会越来越卡，直到压力到达临界值
+# 如果希望手机尽可能保持流畅，可设为900或800
+ro.lmk.medium=906
+
+# 内存占用达到临界值时可杀死的进程
+ro.lmk.critical=800
+# 是否允许将medium级压力上升为critical级压力
+ro.lmk.critical_upgrade=false
+
+# 这里50表示 RAM和SWAP/ZRAM的用量已经同样多
+# 其比例通过 RAM用量/总内存用量(含ZRAM/SWAP用量)*100
+# Pressure=memory.usage_in_bytes*100/memory.memsw.usage_in_bytes 可在/dev/memcg查看
+# 33表示ram和swap用量比例已经达到33:67，压力非常大
+ro.lmk.upgrade_pressure=100
+
+# pressure大于多少时允许将critical级别的压力降为medium级别
+# 如果你设置了固定容量的swap/zram
+# 并且希望被充分利用，那么就可以斟酌一下这个值。
+# 但不建议通过此选项来迫使系统把swap/zram用完。
+# 因为在内存严重不足时，系统运行极为缓慢，kswapd0很难在短时间内扫描并完成交换。建议提高swap使用积极性，在内存充足时进行交换，尽量避免出现内存严重不足的情况
+# 如果不关心swap使用率，可设为100表示禁用此特性
+ro.lmk.downgrade_pressure=100
+
+# 是否在内存不足时杀死最"胖"的进程
+# 开启此特性将可以很快的完成内存回，收迅速缓解压力
+# 但效果就是是吃内存的"胖子"会被针对
+ro.lmk.kill_heaviest_task=false
+
+# 杀完一个进程后等多久再继续检查和杀下一个
+ro.lmk.kill_timeout_ms=200
+
+# 增强批量kill
+ro.lmk.enhance_batch_kill=false
+
+# 自适应lmk，内存波动大时杀的更积极点
+ro.lmk.enable_adaptive_lmk=false
+
+# 是否使用用户空间lmkd而非传统lmk，仅限Android P
+# ro.lmk.enable_userspace_lmk=false
+
+# 用户空间LMKD的设置参数 单位（Page）
+sys.lmk.minfree_levels=4096:0,5120:100,8192:200,32768:250,56320:900,71680:906
+
+# 标识SWAP控制模块是否已安装，Scene5.0.3+ 会读取此参数
+# scene读取到此参数时，会跳过在软件自启动时设置swap，避免和模块重复执行
+vtools.swap.controller=module
+
+ro.lmk.swap_compression_ratio=4
+# zoneinfo.nr_free_pages < zoneinfo.high触发kill时可kill的进程oom_score最小值
+ro.lmk.lowmem_min_oom_score=1001
+ro.lmk.direct_reclaim_threshold_ms=0
+
+# others
+debug.video.recovery.killenable=false

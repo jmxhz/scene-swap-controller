@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<filter-conf>
+    <version>2026010801</version>
+    <filter-name>sys_athena_config_list</filter-name>
+    <auto_cleanup_mem_threshold k="10" v="600"/>
+    <auto_cleanup_mem_threshold k="8" v="600"/>
+    <auto_cleanup_mem_threshold k="6" v="600"/>
+    <auto_cleanup_mem_threshold k="4" v="400"/>
+    <auto_cleanup_mem_threshold k="3" v="400"/>
+    <auto_cleanup_mem_threshold k="2" v="400"/>
+    <athena_lmk_mem_threshold k="10" v="800"/>
+    <athena_lmk_mem_threshold k="8" v="800"/>
+    <athena_lmk_mem_threshold k="6" v="800"/>
+    <athena_lmk_mem_threshold k="4" v="800"/>
+    <athena_lmk_mem_threshold k="3" v="800"/>
+    <athena_lmk_mem_threshold k="2" v="600"/>
+    <athena_lmk_adj_threshold>900</athena_lmk_adj_threshold>
+    <athena_lmk_trigger_inv_second>300</athena_lmk_trigger_inv_second>
+    <sapp_killer_mem_threshold k="10" v="400"/>
+    <sapp_killer_mem_threshold k="8" v="400"/>
+    <sapp_killer_mem_threshold k="6" v="400"/>
+    <sapp_killer_mem_threshold k="4" v="600"/>
+    <sapp_killer_mem_threshold k="3" v="400"/>
+    <sapp_killer_mem_threshold k="2" v="400"/>
+    <qp_once_task_wait_ms>5000</qp_once_task_wait_ms>
+    <qp_frequent_trigger_hours>2</qp_frequent_trigger_hours>
+    <deep_clear_wait_ms>200</deep_clear_wait_ms>
+    <deep_clear_inv_hour>720</deep_clear_inv_hour>
+    <athena_app_change_max_record>200000</athena_app_change_max_record>
+    <athena_app_change_save_days>60</athena_app_change_save_days>
+    <smart_clear_enabled>0</smart_clear_enabled>
+    <smart_clear_keep_recent>255</smart_clear_keep_recent>
+    <smart_white_list_toggle>1</smart_white_list_toggle>
+    <smart_white_update_algorithm>0</smart_white_update_algorithm>
+    <smart_white_update_interval>86400000</smart_white_update_interval>
+    <smart_white_statistic_interval>1209600000</smart_white_statistic_interval>
+    <smart_white_statistic_weight>30/50/20</smart_white_statistic_weight>
+    <smart_white_active_threshold>80/60/40/0</smart_white_active_threshold>
+    <smart_white_active_app_list_num>2</smart_white_active_app_list_num>
+    <smart_white_currently_used_threshold>604800000</smart_white_currently_used_threshold>
+    <smart_memory_compress_toggle>1</smart_memory_compress_toggle>
+    <nand_swap_toggle>1</nand_swap_toggle>
+    <nand_swap_preload_toggle>1</nand_swap_preload_toggle>
+    <smart_memory_compress_monitor_interval>60000</smart_memory_compress_monitor_interval>
+    <app_usage_list_update_interval>172800000</app_usage_list_update_interval>
+    <compact_memory_enabled>0</compact_memory_enabled>
+    <smart_memory_compress_boot>0</smart_memory_compress_boot>
+    <smart_memory_compress_screenoff>1</smart_memory_compress_screenoff>
+    <boot_compress_delay>0</boot_compress_delay>
+    <screenoff_compress_delay>1800000</screenoff_compress_delay>
+    <screenoff_compress_min_interval>300000</screenoff_compress_min_interval>
+    <boot_compress_mem_size>50</boot_compress_mem_size>
+    <screenoff_compress_mem_size>50</screenoff_compress_mem_size>
+    <screenon_compress_max_interval>300000</screenon_compress_max_interval>
+    <boot_mem_optimize_switch>
+        <bmos_kill action_code="0x1" switch="0"/>
+        <bmos_gc action_code="0x2" switch="0"/>
+        <bmos_compress action_code="0x4" switch="0"/>
+        <bmos_gc_new action_code="0x8" switch="0"/>
+    </boot_mem_optimize_switch>
+    <config key="screen_on_clear_enabled" type="Boolean"  val="false"/>
+    <config key="screen_off_clear_enabled" type="Boolean"  val="false"/>
+    <config key="memory_guard_enabled" type="Boolean"  val="false"/>
+    <config key="quick_bootup_clear_enabled" type="Boolean"  val="false"/>
+    <config key="onekey_renew_smart_memory_compress" type="Integer" val="1"/>
+    <config key="onekey_renew_compress_mem_size" type="Integer" val="50"/>
+    <config key="onekey_renew_timeout_duration" type="Long" val="30000"/>
+    <!--feature_switch key="sys_level_deep_clear_switch" val="true" /-->
+    <!--config key="sys_level_deep_clear_periodic_time" type="Integer" val="1"/-->
+    <memory_monitor>
+        <config_map key="memory_on_trigger_threshold" type="Long">
+            <sub key="2" val="200" />
+            <sub key="3" val="300" />
+            <sub key="4" val="500" />
+            <sub key="6" val="600" />
+            <sub key="8" val="800" />
+            <sub key="12" val="900" />
+        </config_map>
+        <config_map key="memory_on_purpose_threshold" type="Long">
+            <sub key="2" val="300" />
+            <sub key="3" val="400" />
+            <sub key="4" val="500" />
+            <sub key="6" val="700" />
+            <sub key="8" val="1000" />
+            <sub key="12" val="1100" />
+        </config_map>
+        <config_map key="memory_on_compress_threshold" type="Long">
+            <sub key="2" val="0" />
+            <sub key="3" val="0" />
+            <sub key="4" val="0" />
+            <sub key="6" val="0" />
+            <sub key="8" val="0" />
+            <sub key="12" val="0" />
+        </config_map>
+    </memory_monitor>
+    <scene_config>
+        <sc_home_key>true</sc_home_key>
+        <sc_screen_on>true</sc_screen_on>
+        <sc_screen_off>true</sc_screen_off>
+        <sc_app_change>true</sc_app_change>
+    </scene_config>
+    <clear_config>
+        <cc_name>screen_off_clear_excessive_mem_app</cc_name>
+        <cc_skip_athena_white>0</cc_skip_athena_white>
+        <cc_skip_recent_used_num>255</cc_skip_recent_used_num>
+        <cc_skip_recent_lock>true</cc_skip_recent_lock>
+        <cc_skip_inputmethod>false</cc_skip_inputmethod>
+        <cc_skip_foreground>true</cc_skip_foreground>
+        <cc_skip_live_wallpaper>false</cc_skip_live_wallpaper>
+        <cc_skip_bluetooth>true</cc_skip_bluetooth>
+        <cc_skip_widget>false</cc_skip_widget>
+        <cc_skip_home>true</cc_skip_home>
+        <cc_skip_keyguard>false</cc_skip_keyguard>
+        <cc_skip_vpn>true</cc_skip_vpn>
+        <cc_skip_pip>true</cc_skip_pip>
+        <cc_skip_audio>true</cc_skip_audio>
+        <cc_skip_navigating>true</cc_skip_navigating>
+        <cc_skip_downloading>false</cc_skip_downloading>
+        <cc_skip_perceptible>false</cc_skip_perceptible>
+        <cc_skip_persistent>false</cc_skip_persistent>
+        <cc_skip_appmanager>false</cc_skip_appmanager>
+        <cc_skip_native>true</cc_skip_native>
+        <cc_skip_backup>false</cc_skip_backup>
+        <cc_skip_system>true</cc_skip_system>
+        <cc_do_remove_task>false</cc_do_remove_task>
+        <cc_do_clear_trash>false</cc_do_clear_trash>
+        <cc_do_show_toast>false</cc_do_show_toast>
+        <cc_skip_background_protect>false</cc_skip_background_protect>
+        <cc_skip_preload_protect>false</cc_skip_preload_protect>
+        <cc_skip_foreground_service>false</cc_skip_foreground_service>
+        <cc_skip_accessibility_service>true</cc_skip_accessibility_service>
+    </clear_config>
+    <clear_config>
+        <cc_name>memory_guard</cc_name>
+        <cc_skip_athena_white>8451</cc_skip_athena_white>
+        <cc_skip_athena_white_new>2162688</cc_skip_athena_white_new>
+        <cc_skip_recent_used_num>-255</cc_skip_recent_used_num>
+        <cc_skip_recent_lock>true</cc_skip_recent_lock>
+        <cc_skip_inputmethod>true</cc_skip_inputmethod>
+        <cc_skip_foreground>true</cc_skip_foreground>
+        <cc_skip_live_wallpaper>true</cc_skip_live_wallpaper>
+        <cc_skip_bluetooth>true</cc_skip_bluetooth>
+        <cc_skip_widget>false</cc_skip_widget>
+        <cc_skip_home>true</cc_skip_home>
+        <cc_skip_keyguard>true</cc_skip_keyguard>
+        <cc_skip_vpn>true</cc_skip_vpn>
+        <cc_skip_pip>true</cc_skip_pip>
+        <cc_skip_audio>true</cc_skip_audio>
+        <cc_skip_navigating>true</cc_skip_navigating>
+        <cc_skip_downloading>false</cc_skip_downloading>
+        <cc_skip_perceptible>false</cc_skip_perceptible>
+        <cc_skip_persistent>true</cc_skip_persistent>
+        <cc_skip_appmanager>true</cc_skip_appmanager>
+        <cc_do_remove_task>true</cc_do_remove_task>
+        <cc_do_clear_trash>false</cc_do_clear_trash>
+        <cc_do_show_toast>true</cc_do_show_toast>
+        <cc_skip_background_protect>false</cc_skip_background_protect>
+        <cc_skip_preload_protect>false</cc_skip_preload_protect>
+        <cc_skip_foreground_service>false</cc_skip_foreground_service>
+        <cc_skip_accessibility_service>true</cc_skip_accessibility_service>
+    </clear_config>
+    <clear_config>
+        <cc_name>memory_guard_2</cc_name>
+        <cc_skip_athena_white>8192</cc_skip_athena_white>
+        <cc_skip_athena_white_new>0x200000</cc_skip_athena_white_new>
+        <cc_skip_recent_used_num>255</cc_skip_recent_used_num>
+        <cc_skip_recent_lock>true</cc_skip_recent_lock>
+        <cc_skip_super_alive_game>true</cc_skip_super_alive_game>
+        <cc_skip_inputmethod>true</cc_skip_inputmethod>
+        <cc_skip_foreground>true</cc_skip_foreground>
+        <cc_skip_live_wallpaper>true</cc_skip_live_wallpaper>
+        <cc_skip_bluetooth>false</cc_skip_bluetooth>
+        <cc_skip_widget>false</cc_skip_widget>
+        <cc_skip_home>true</cc_skip_home>
+        <cc_skip_keyguard>false</cc_skip_keyguard>
+        <cc_skip_vpn>true</cc_skip_vpn>
+        <cc_skip_pip>false</cc_skip_pip>
+        <cc_skip_audio>false</cc_skip_audio>
+        <cc_skip_navigating>true</cc_skip_navigating>
+        <cc_skip_downloading>false</cc_skip_downloading>
+        <cc_skip_perceptible>false</cc_skip_perceptible>
+        <cc_skip_persistent>true</cc_skip_persistent>
+        <cc_skip_appmanager>true</cc_skip_appmanager>
+        <cc_do_remove_task>true</cc_do_remove_task>
+        <cc_do_clear_trash>false</cc_do_clear_trash>
+        <cc_do_show_toast>true</cc_do_show_toast>
+        <cc_skip_background_protect>false</cc_skip_background_protect>
+        <cc_skip_preload_protect>false</cc_skip_preload_protect>
+        <cc_skip_foreground_service>true</cc_skip_foreground_service>
+        <cc_skip_accessibility_service>true</cc_skip_accessibility_service>
+    </clear_config>
+    <nand_swap_config>
+        <feature_switch key="nand_swap_toggle" val="true" />
+        <feature_switch key="nand_swap_preload_toggle" val="false" />
+        <config key="continue_start_app_number_list" type="Integer" val="0" />
+        <config key="continue_start_time_list" type="Long" val="180000" />
+        <config key="app_usage_list_update_interval" type="Long" val="172800000" />
+    </nand_swap_config>
+    <!-- proactive clean config -->
+    <config key="enableProactiveClean" type="Boolean" val="false"/>
+    <config key="enableProactiveCleanBlackList" type="Boolean" val="false"/>
+    <config key="recently_used_hot_game_threshold" type="Long" val="300000"/>
+    <config key="print_svelte_meminfo_switch" type="Integer" val="1"/>
+</filter-conf>

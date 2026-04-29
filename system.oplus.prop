@@ -1,0 +1,72 @@
+
+
+# ColorOS
+persist.sys.preload.enable=false
+persist.sys.lmk.oplus.kill_memleak_process=0
+# sys.oplus.vm.oplus_compact_memory=0
+persist.vendor.enable.preload=false
+sys.gcsupression.optimize.enable=false
+# 写了也覆盖不掉，麻
+sys.oplus.athena.direct_clear_request_support=false
+persist.sys.oplus.hybridswap_app_memcg=false
+persist.sys.oplus.hybridswap_app_uid_memcg=false
+# persist.sys.oplus.nandswap=false
+# persist.sys.oplus.nandswap.condition=false
+# persist.sys.oplus.nandswap.storage.min=128
+
+ro.lmk.limit_killing_array_kb=409600,358400,281600,204800
+
+persist.sys.osense.dump=true
+sys.osense.compress.enable=false
+# UserAwareFramework? 关了似乎会导致关键线程调度寄掉，并且它好像也不管后台
+ro.oplus.osense.uaf_enable=false
+ro.oplus.osense.uaf_scene_enable=false
+# 看起来很先进的内存分级技术，但在Linux Kernel6.6以后并不能不能保护进程不进swap，弃！
+ro.oplus.osense_app_memcg=false
+sys.osense.enable_cpu_limit_kill=false
+sys.osense.mem_pressured.enable=false
+
+persist.debug.disable_atomic_clean=true
+persist.sys.atomic.enable=false
+persist.sys.atomic.enable_all_proc=false
+persist.sys.atomic.max_killings_one_round=0
+
+# sys.nirvana.enable_noswap=false
+# sys.nirvana.enable_light_noswap=false
+sys.nirvana.bg_app_monitor_enabled=false
+sys.nirvana.enable_mem_predictor=false
+sys.nirvana.enable_lowfree_cch_clean=false
+# /my_stock/etc/extension/sys_memory_nirvana_config.xml
+sys.nirvana.high_tmp_threshold=46
+# sys.nirvana.memcg_bg_compress_enabled=false
+sys.nirvana.thermal_kill_temp_threshold=46000
+sys.nirvana.thermal_kill_cpu_load_threshold=90
+sys.nirvana.control_preload=false
+sys.nirvana.thermal_enter_thres=46000
+sys.nirvana.thermal_exit_thres=44000
+sys.nirvana.pause_swapd_for_thermal=false
+
+# 以下在 Realme GT Neo5 的 lmkd 中发现
+# 允许自定义限制值
+sys.oplus.lmk.change_limit=1
+# 设置临界值
+persist.sys.oplus.lmkd_super_critical_threshold_6g=256
+persist.sys.oplus.lmkd_super_critical_threshold_8g=256
+persist.sys.oplus.lmkd_super_critical_threshold_12g=256
+persist.sys.oplus.lmkd_super_critical_threshold_16g=256
+persist.sys.oplus.lmkd_super_critical_threshold_24g=256
+# 也许是指俄罗斯区域的配置？（优先级更高）
+persist.sys.oplus.lmkd_super_critical_threshold_rus_8g=256
+persist.sys.oplus.lmkd_super_critical_threshold_rus_8g=256
+persist.sys.oplus.lmkd_super_critical_threshold_rus_12g=256
+persist.sys.oplus.lmkd_super_critical_threshold_rus_16g=256
+persist.sys.oplus.lmkd_super_critical_threshold_rus_24g=256
+
+# default 58898
+persist.sys.oplus.wmark_extra_free_kbytes_12g=58898
+persist.sys.oplus.wmark_extra_free_kbytes_16g=58898
+persist.sys.oplus.wmark_extra_free_kbytes_8g=58898
+sys.sysctl.extra_free_kbytes=58898
+
+# 在Realme GT Neo1 lmkd中发现
+ro.lmk.psi_complete_stall_ms_dup=700

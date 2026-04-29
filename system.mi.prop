@@ -1,0 +1,55 @@
+# Xiaomi
+
+persist.sys.mms.enable=false
+persist.sys.mms.bg_apps_limit=32768
+# persist.sys.mms.compact_enable=false
+persist.sys.mms.compact_enable=false
+# persist.sys.mms.single_compact_enable=false
+persist.sys.mms.use_integrated_memory_reclaim=false
+persist.sys.mmms.switch=1
+persist.sys.mmms.cwpm.enable=false
+persist.sys.mmms.reclaim_switch=false
+persist.sys.mmms.file_page_clean=0
+persist.sys.mmms.lowmem.wmark.boost.factor=0
+persist.sys.mmms.file.thrashing.percentage=30
+persist.sys.mmms.file.thrashing.critical.percentage=60
+persist.sys.mmms.lowmem_kill_subprocess=0
+persist.sys.mmms.skip.benchmark.kill=1
+persist.sys.mmms.clean.cached.process.limit=0
+persist.sys.umms=false
+
+persist.miui.boot.mopt.enable=false
+persist.sys.miui.resident.app.count=32768
+# persist.sys.miui_scout_binder_full_kill_process=false
+persist.sys.miui.damon.enable=false
+
+persist.sys.app_dexfile_preload.enable=false
+persist.sys.precache.enable=false
+persist.sys.prestart.proc=false
+
+persist.sys.spc.enabled=false
+# persist.sys.spc.extra_free_kbytes=0
+# persist.sys.spc.mi_extra_free_enable=false
+# persist.sys.spc.extra_free_enable=false
+# persist.sys.spc.mi_extra_free_game_only=false
+persist.sys.spc.protect.critical.count=32768
+
+persist.sys.stability.window_monitor.kill_when_leak=false
+persist.sys.stability.swapEnable=false
+persist.sys.smartpower.intercept.enable=false
+# persist.sys.smartpower.idle.dur=2147483647
+persist.sys.kill_heap_exception_app_enable=false
+persist.sys.mi.psi_partial_stall=250
+persist.sys.mi.psi_complete_stall=800
+persist.sys.mi.thrashing_limit_pct=100
+persist.sys.mi.thrashing_critical_pct=100
+
+# 老登机型(865时代)老登系统受这行影响
+# 单位（Page）
+# persist.sys.lmk.camera_minfree_levels=18432:0,23040:100,27648:200,64512:300,115712:800,131072:900
+# 单位（KB）
+persist.sys.minfree_6g=16384,20480,32768,131072,230400,286720
+persist.sys.minfree_8g=16384,20480,32768,131072,384000,524288
+persist.sys.minfree_12g=16384,20480,131072,384000,524288,819200
+persist.sys.minfree_def=16384,20480,32768,131072,230400,286720
+# persist.sys.gc_booster.enable=0
