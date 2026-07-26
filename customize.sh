@@ -414,6 +414,8 @@ if [[ -d /my_stock ]] || [[ -d /my_product ]]; then
       for common_config in sys_osense_feature_common_config.xml sys_osense_common_config.xml sys_custom_osense_feature_common_config.xml; do
         if copy_to_module $oplus_ext/$common_config; then
           update_item POLICY_CLEAN bool false
+          # 保留OPlus快速冻结，但在决策规则中恢复CPU负载条件，避免无条件冻结
+          update_item POLICY_OFREEZER bool true
           update_item POLICY_PRELOAD bool false
           # update_item tuningSwitch bool false
           # update_item featureSwitch bool false
@@ -501,6 +503,18 @@ if [[ -d /my_stock ]] || [[ -d /my_product ]]; then
   else
     cp -f $MODPATH/osense/v3/sys_osense_memory_decisionmaker_config.xml $MODPATH/my_stock/etc/extension/
   fi
+
+  for decisionmaker_config in \
+    $MODPATH/my_product/etc/extension/sys_osense_decisionmaker_config.xml \
+    $MODPATH/my_product/etc/extension/sys_custom_osense_appmng_decisionmaker_config.xml \
+    $MODPATH/my_stock/etc/extension/sys_osense_appmng_decisionmaker_config.xml; do
+    if [[ -f $decisionmaker_config ]]; then
+      sed -i \
+        -e 's#<!--<condition cpuload="2"/>-->#<condition cpuload="2"/>#g' \
+        -e 's#<policy name="appstartup" type="strict"/>#<!-- <policy name="appstartup" type="strict"/> -->#g' \
+        $decisionmaker_config
+    fi
+  done
 
   patch_update_list
   if [[ "$MODPATH" != '' && "$MODPATH" != '/' ]]; then
